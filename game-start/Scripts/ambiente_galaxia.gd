@@ -111,8 +111,9 @@ func _crear_entorno() -> void:
 	env.background_mode = Environment.BG_SKY
 	env.sky = cielo
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.6, 0.54, 0.92)
-	env.ambient_light_energy = 0.7
+	# Luz ambiente menos azul/violeta para que los destellos resalten sobre el mapa
+	env.ambient_light_color = Color(0.64, 0.6, 0.8)
+	env.ambient_light_energy = 0.5
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = 1.1
@@ -145,8 +146,8 @@ func _crear_luces() -> void:
 	# Luz de relleno violeta desde el lado contrario (sin sombras)
 	var relleno := DirectionalLight3D.new()
 	relleno.rotation_degrees = Vector3(-25.0, 150.0, 0.0)
-	relleno.light_color = Color(0.55, 0.45, 1.0)
-	relleno.light_energy = 0.4
+	relleno.light_color = Color(0.6, 0.5, 0.95)
+	relleno.light_energy = 0.2
 	add_child(relleno)
 
 	# Disco del sol en el cielo, en la dirección de donde viene la luz
@@ -217,9 +218,10 @@ func _crear_cinturon() -> void:
 
 
 func _crear_polvo_estelar() -> void:
-	var colores := [Color(1.0, 0.92, 0.65), Color(0.6, 0.85, 1.0)]
-	for c: Color in colores:
-		var polvo := Formas.particulas(c, 220, 9.0, 1.0, 0.06, Vector3(0, 0.12, 0), 0.25, 5.0)
+	# [color, cantidad, brillo]: el polvo azul es más escaso y tenue para no confundirse con los destellos
+	var capas := [[Color(1.0, 0.92, 0.65), 220, 5.0], [Color(0.6, 0.85, 1.0), 90, 2.0]]
+	for capa: Array in capas:
+		var polvo := Formas.particulas(capa[0], capa[1], 9.0, 1.0, 0.05, Vector3(0, 0.12, 0), 0.25, capa[2])
 		var pm := polvo.process_material as ParticleProcessMaterial
 		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
 		pm.emission_box_extents = Vector3(75, 30, 85)
