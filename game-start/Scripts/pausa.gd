@@ -33,7 +33,7 @@ func _ready() -> void:
 	caja.add_child(titulo)
 
 	var controles := UI.texto(Label.new(), 18, Color(0.85, 0.8, 1.0))
-	controles.text = "WASD  mover     ·     SHIFT  correr\nESPACIO  girar (calma destellos, golpea sombras y activa lanzadores)\nRATÓN  mover la cámara     ·     ESC  pausa"
+	controles.text = "WASD  mover     ·     SHIFT  correr\nESPACIO  girar (calma destellos, golpea sombras y activa lanzadores)\nRATÓN o FLECHAS  mover la cámara     ·     RUEDA  zoom     ·     C  centrar cámara\nESC  pausa"
 	controles.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caja.add_child(controles)
 
